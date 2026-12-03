@@ -1,9 +1,12 @@
+
 name: GitHub Metrics
 
 on:
-schedule:
-  - cron: "0 3 1 * *" # a cada 1 mês
+  schedule:
+    - cron: "0 3 1 * *" # Todo dia 1º do mês, às 00h de Brasília
+
   workflow_dispatch:
+
   push:
     branches:
       - main
@@ -14,13 +17,13 @@ jobs:
     environment: production
 
     permissions:
-      contents: write   # precisa de write para commitar o SVG
+      contents: write
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3
         with:
-          fetch-depth: 0   # Para conseguir fazer commit
+          fetch-depth: 0
 
       - name: Generate GitHub Metrics
         uses: lowlighter/metrics@v3.34
@@ -31,7 +34,7 @@ jobs:
           base: header, activity, community, repositories, metadata
           base_indepth: true
           config_octicon: true
-          config_timezone: America/Sao Paulo
+          config_timezone: America/Sao_Paulo
           config_twemoji: true
           plugin_languages: true
           plugin_languages_analysis_timeout: 15
